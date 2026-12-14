@@ -84,7 +84,7 @@ class EnvRepository
         return match (true) {
             $value === $originalValue => EnvStatus::Keep,
             $value !== null && $originalValue === null => EnvStatus::Added,
-            $value === null && $originalValue !== null => EnvStatus::Removed,
+            $value === null => EnvStatus::Removed,
             default => EnvStatus::Modified,
         };
     }
